@@ -21,8 +21,8 @@
   --page-top: 65px;
   --page-bottom: 90px;
   --poem-height: 18rem;
-  --serif: 'Newsreader', 'Noto Serif SC', serif;
-  --mono: 'DM Mono', monospace;
+  --serif: 'Newsreader', 'Newsreader Fallback', 'Noto Serif SC', 'Noto Serif SC Fallback', serif;
+  --mono: 'DM Mono', 'DM Mono Fallback', monospace;
 }
 
 @media (max-width: 760px) {
