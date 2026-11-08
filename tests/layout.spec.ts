@@ -410,9 +410,12 @@ test('main and interview navigation share fixed spacing and right alignment', as
   const main = await readNav();
   await page.goto('/interview/');
   await expect(page.locator('.brand b')).toHaveText('文日小栈');
+  await expect(page.locator('.brand')).toHaveAttribute('href', '/');
   const interview = await readNav();
   expect(interview.right).toBeCloseTo(main.right, 1);
   expect(interview.gap).toBe(main.gap);
   expect(interview.items).toEqual(main.items.slice(-3));
   await expectNoOverflow(page);
+  await page.locator('.brand').click();
+  await expect(page).toHaveURL((url) => url.pathname === '/');
 });
