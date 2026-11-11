@@ -3,8 +3,8 @@
 文章、摄影、诗歌与面试笔记。使用 Astro 构建静态网页，通过 GitHub Pages 发布。
 
 - 网站：https://wenrihotel.com/
-- 源码：https://github.com/wenrizc/engraved-blog
-- 旧版源码：https://github.com/wenrizc/wenrihotel
+- 源码：https://github.com/wenrihotel/engraved-blog
+- 旧版源码：https://github.com/wenrihotel/wenrihotel
 
 ## 本地使用
 

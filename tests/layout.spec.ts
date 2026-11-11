@@ -96,7 +96,7 @@ test('nav links dropdown opens external and internal destinations', async ({ pag
   const externalLink = menu.getByRole('link', { name: '技术文章收集站（新窗口打开）' });
   await expect(externalLink).toHaveAttribute(
     'href',
-    'https://wenrizc.github.io/technical-article-site/'
+    'https://wenrihotel.github.io/technical-article-site/'
   );
   await expect(externalLink).toHaveAttribute('target', '_blank');
   const interviewLink = menu.getByRole('link', { name: '面试八股' });
