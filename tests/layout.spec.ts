@@ -38,6 +38,30 @@ async function expectNoOverflow(page: Page) {
   expect(sizes.page).toBeLessThanOrEqual(sizes.viewport + 1);
 }
 
+test('home and tab navigation render without downloading fonts', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (request.resourceType() === 'font' || url.hostname === 'fonts.googleapis.com') {
+      requests.push(request.url());
+    }
+  });
+  await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
+
+  await page.goto('/');
+  const fontFamily = await page.locator('body').evaluate((body) => getComputedStyle(body).fontFamily);
+  for (const route of tabs) {
+    await page.locator(`.site-nav a[href="${route}"]`).click();
+    await expect(page).toHaveURL(route);
+    await expect(page.locator('body')).toHaveCSS('font-family', fontFamily);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+  }
+
+  expect(requests).toEqual([]);
+});
+
 test.beforeEach(async ({ page }) => {
   // Keep geometry checks deterministic and cover unavailable external fonts.
   await page.route('https://fonts.googleapis.com/**', (route) => route.abort());

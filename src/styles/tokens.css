@@ -21,8 +21,8 @@
   --page-top: 65px;
   --page-bottom: 90px;
   --poem-height: 18rem;
-  --serif: 'Newsreader', 'Newsreader Fallback', 'Noto Serif SC', 'Noto Serif SC Fallback', serif;
-  --mono: 'DM Mono', 'DM Mono Fallback', monospace;
+  --serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, 'Songti TC', serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 @media (max-width: 760px) {
