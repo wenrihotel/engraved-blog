@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.url).href} />}
-    <title>文日小栈</title>
+    <title>{title}</title>
   </head>
   <body id="top">
     <SiteHeader />

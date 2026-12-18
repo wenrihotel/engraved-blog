@@ -75,7 +75,7 @@ test('tabs share header, navigation, page title and content boundaries', async (
     await page.goto(route);
     await expect(page.locator('.section-header h1')).toHaveText(tabTitles[index]);
     await expect(page.locator('.section-header__title span')).toHaveCount(0);
-    await expect(page).toHaveTitle('文日小栈');
+    await expect(page).toHaveTitle(`${tabTitles[index]} | 文日小栈`);
     await expect(page.locator('.site-nav small')).toHaveCount(0);
     await expect(page.locator('.site-nav > a')).toHaveText([
       '首页',
@@ -168,7 +168,8 @@ test('detail pages show titles and publication metadata', async ({ page }) => {
     await page.goto(route);
     await expect(page.locator('.section-header__title span')).toHaveCount(0);
     await expect(page.locator('.section-header h1')).toBeVisible();
-    await expect(page).toHaveTitle('文日小栈');
+    const pageTitle = await page.locator('.section-header h1').innerText();
+    await expect(page).toHaveTitle(`${pageTitle} | 文日小栈`);
     await expect(page.locator('.article-header-meta')).toContainText('发布于');
   }
 });
