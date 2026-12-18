@@ -28,11 +28,17 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/prints/*.{jpg,jpeg,png,webp}',
   { eager: true }
 );
+const imagesByFile = new Map(
+  Object.entries(images).map(([path, image]) => [
+    path.slice(path.lastIndexOf('/') + 1),
+    image.default
+  ])
+);
 
 export const plateRecords = generated.plates as PlateRecord[];
 
 // Keep only records whose mirrored file is actually present on disk.
 export const plates: Plate[] = plateRecords.flatMap((record) => {
-  const entry = Object.entries(images).find(([file]) => file.endsWith(`/${record.file}`));
-  return entry ? [{ ...record, image: entry[1].default }] : [];
+  const image = imagesByFile.get(record.file);
+  return image ? [{ ...record, image }] : [];
 });

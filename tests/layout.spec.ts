@@ -49,7 +49,9 @@ test('home and tab navigation render without downloading fonts', async ({ page }
   await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
 
   await page.goto('/');
-  const fontFamily = await page.locator('body').evaluate((body) => getComputedStyle(body).fontFamily);
+  const fontFamily = await page
+    .locator('body')
+    .evaluate((body) => getComputedStyle(body).fontFamily);
   for (const route of tabs) {
     await page.locator(`.site-nav a[href="${route}"]`).click();
     await expect(page).toHaveURL(route);
@@ -179,7 +181,7 @@ test('home plate is chosen from the mirrored print collection', async ({ page })
   const figure = page.locator('.hero-plate[data-plates]');
   const options = (await figure.evaluate((el) =>
     JSON.parse((el as HTMLElement).dataset.plates || '[]')
-  )) as Array<{ title: string; artist: string; alt: string; full: string; src: string }>;
+  )) as Array<{ title: string; alt: string; full: string; src: string }>;
   expect(options.length).toBeGreaterThanOrEqual(50);
   const selected = options.at(-1)!;
   await expect(figure).not.toHaveAttribute('data-plate-pending');

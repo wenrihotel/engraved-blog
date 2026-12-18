@@ -41,9 +41,7 @@ const plateOptions = await Promise.all(
     const full = await getImage({ src: plate.image, width: plate.image.width, format: 'webp' });
     return {
       title: plate.title,
-      artist: plate.artist,
       alt: plate.alt,
-      orientation: plate.orientation,
       src: optimized.src,
       srcset: optimized.srcSet.attribute,
       width: optimized.attributes.width,
